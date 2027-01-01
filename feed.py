@@ -76,5 +76,26 @@ css = f"""text{{font:bold 13px Consolas,monospace;fill:#6ee787}}
 sign = box(292,40,390,32,"#f4e9cf",'rx="4"') + f'<text x="487" y="62" text-anchor="middle" style="fill:#2b2147;font:bold 19px Verdana">SHREYANK YELIGAR</text>'
 temp_label = f'<text x="150" y="254" text-anchor="middle" style="fill:#fff">Bengaluru {temp}</text>'
 svg = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" role="img" aria-label="Hostel room with live Bengaluru weather and recent commits"><style>{css}</style>{room}{lights}{sign}{temp_label}{cat}{dog}</svg>'
+def t(x, y, text, size=15, color="#2b2147", bold=False):
+    return f'<text x="{x}" y="{y}" style="fill:{color};font:{"bold " if bold else ""}{size}px Verdana">{escape(text)}</text>'
+
+# noticeboard: about me
+p = box(0,420,800,520,"#2b2147") + box(30,440,740,120,"#a8713f",'rx="8"') + box(44,452,712,96,"#f4e9cf") + '<circle cx="400" cy="452" r="7" fill="#e0556b"/>'
+p += t(68,485,"About me",20,bold=True) + t(68,512,"Full-stack developer who likes what happens after the button click.") + t(68,535,"CSE at SJBIT, class of 2028. Looking for full-stack and backend internships.")
+# two doors: projects
+p += t(30,598,"Rooms I've built",20,"#f4e9cf",True)
+for x, name, l1, l2, stack, c in [
+    (30,"NIVASA","Smart hostel management with","role-based, per-hostel access","Node.js, Express, PostgreSQL, React","#6ee7c8"),
+    (410,"WholesaleFlow","Inventory and orders with","trigger-driven stock updates","Python, Flask, MySQL, Bootstrap","#ffd34d")]:
+    p += box(x,614,360,140,c,'rx="10"') + box(x+326,678,14,14,"#2b2147",'rx="7"') + t(x+20,646,name,19,bold=True) + t(x+20,674,l1,14) + t(x+20,694,l2,14) + t(x+20,734,stack,12,bold=True)
+# bookshelf: skills
+p += t(30,794,"On my shelf",20,"#f4e9cf",True)
+for row_y, books in [(812,["Java","Python","JavaScript","SQL","C","C++"]),(874,["Node.js","Express","Flask","React","PostgreSQL","MySQL"])]:
+    for i, b in enumerate(books):
+        c = ["#ff7a90","#ffd34d","#6ee7c8","#8fd0f5","#c9a4ff","#ffab6b"][i]
+        p += box(36+i*122,row_y,116,40,c,'rx="4"') + t(48+i*122,row_y+25,b,14,bold=True)
+    p += box(30,row_y+40,740,8,"#a8713f")
+svg = svg.replace('viewBox="0 0 800 420"', 'viewBox="0 0 800 940"').replace("</svg></svg>", "</svg></svg>")
+svg = svg[:-len("</svg>")] + p + "</svg>"
 open("feed.svg", "w", encoding="utf-8").write(svg)
 print(len(items), "items")
