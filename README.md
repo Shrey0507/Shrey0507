@@ -1,5 +1,3 @@
-<img src="feed.svg" width="100%" alt="My hostel room with live weather and recent commits">
+<img src="feed.svg" width="100%" alt="Shreyank Yeligar, full-stack developer. Projects: NIVASA and WholesaleFlow. Open to full-stack and backend internships.">
 
-Full-stack developer who likes what happens after the button click. CSE at SJB Institute of Technology, class of 2028. Looking for full-stack and backend internships.
-
-[LinkedIn](https://linkedin.com/in/shreyankyeligar) · [Email](mailto:shreyankyeligar@gmail.com)
+[NIVASA](https://github.com/Shrey0507/NIVASA) · [WholesaleFlow](https://github.com/Shrey0507/WholesaleFlow) · [LinkedIn](https://linkedin.com/in/shreyankyeligar) · [Email](mailto:shreyankyeligar@gmail.com)
